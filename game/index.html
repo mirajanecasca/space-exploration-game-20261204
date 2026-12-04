@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b1a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>NOVA FRONTIER — Deep Space Expedition</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to game</a>
+<div id="app">
+  <header id="hud-top" aria-label="Expedition status">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-name">NOVA FRONTIER</span>
+      <span class="brand-sub">Expedition 7 · Kestrel Reach</span>
+    </div>
+    <div class="meters" role="group" aria-label="Ship meters">
+      <div class="meter" id="meter-fuel">
+        <span class="meter-label">FUEL</span>
+        <div class="meter-bar" role="progressbar" aria-label="Fuel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="fuel-fill"></span></div>
+        <span class="meter-value" id="fuel-value">100</span>
+      </div>
+      <div class="meter" id="meter-time">
+        <span class="meter-label">TIME LEFT</span>
+        <span class="meter-value big" id="time-value">08:00</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">CARGO</span>
+        <span class="meter-value big" id="cargo-value">0 / 100</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">CREDITS</span>
+        <span class="meter-value big gold" id="credits-value">0</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">SCORE</span>
+        <span class="meter-value big" id="score-value">0</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" type="button" aria-label="Toggle sound" aria-pressed="true">SOUND ON</button>
+      <button id="btn-map" type="button" aria-label="Toggle system map view">MAP [M]</button>
+      <button id="btn-restart" type="button" aria-label="Restart expedition">RESTART [R]</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="1280" height="720" aria-label="Star map of the Kestrel Reach system. Your ship explores planets, scans them and lands to harvest resources."></canvas>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="scan-panel" class="panel hidden" aria-live="polite">
+      <h2 id="scan-title">SCAN RESULT</h2>
+      <p id="scan-body"></p>
+      <p id="scan-detail"></p>
+      <button id="btn-land" type="button">LAND &amp; HARVEST [L]</button>
+      <button id="btn-close-scan" type="button">CLOSE [Esc]</button>
+    </div>
+
+    <div id="end-panel" class="panel hidden" role="dialog" aria-labelledby="end-title">
+      <h2 id="end-title">EXPEDITION COMPLETE</h2>
+      <p id="end-body"></p>
+      <ul id="end-stats"></ul>
+      <button id="btn-again" type="button">FLY AGAIN [R]</button>
+    </div>
+
+    <div id="title-panel" class="panel">
+      <h1>NOVA FRONTIER</h1>
+      <p class="tagline">Chart the Kestrel Reach. Scan twelve worlds, land where it pays, and bring the cargo home before the window closes.</p>
+      <p class="objective">GOAL — Earn <strong>1,000 credits</strong> before the mission clock runs out. Scan to reveal resources, land to harvest, dock at Wayfarer Station to sell.</p>
+      <button id="btn-start" type="button">LAUNCH EXPEDITION</button>
+      <p class="controls-hint">Thrust <kbd>W A S D</kbd> or <kbd>↑ ← ↓ →</kbd> · Brake <kbd>Space</kbd> · Scan <kbd>E</kbd> or click a planet · Land <kbd>L</kbd> · Map <kbd>M</kbd> · Restart <kbd>R</kbd></p>
+    </div>
+  </main>
+
+  <aside id="side" aria-label="Expedition log and system map">
+    <section id="log-panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">EXPEDITION LOG</h2>
+      <ol id="log-list"></ol>
+      <p id="log-empty">No discoveries yet. Fly to a planet and scan it.</p>
+    </section>
+    <section id="map-panel" aria-labelledby="map-heading">
+      <h2 id="map-heading">SYSTEM MAP</h2>
+      <canvas id="minimap" width="264" height="176" aria-label="Minimap of the Kestrel Reach system"></canvas>
+      <p id="map-legend"><span class="dot dot-ship"></span> Longlight &nbsp; <span class="dot dot-planet"></span> World &nbsp; <span class="dot dot-scanned"></span> Scanned &nbsp; <span class="dot dot-station"></span> Station</p>
+    </section>
+    <section id="cargo-panel" aria-labelledby="cargo-heading">
+      <h2 id="cargo-heading">CARGO HOLD</h2>
+      <ul id="cargo-list"></ul>
+    </section>
+  </aside>
+
+  <footer id="hud-bottom">
+    <span id="context-hint">Fly with WASD / arrows. Click a planet to scan it.</span>
+    <span id="objective-line">Objective: 1,000 credits before the clock ends.</span>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
